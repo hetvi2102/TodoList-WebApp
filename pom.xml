@@ -16,15 +16,14 @@
     <groupId>com.hetvi</groupId>
     <artifactId>todolist</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>todolist</name>
-    <description>Java Todo List Web Application</description>
+    <name>TodoList-WebApp</name>
+    <description>Todo List Web Application</description>
 
     <properties>
         <java.version>17</java.version>
     </properties>
 
     <dependencies>
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -40,7 +39,6 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
