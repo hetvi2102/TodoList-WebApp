@@ -1,3 +1,4 @@
+
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
@@ -5,7 +6,19 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
-RUN for i in 1 2 3 4 5; do mvn -B clean package -DskipTests && exit 0; echo "Retrying Maven download in 30 seconds..."; sleep 30; done; exit 1
+RUN mkdir -p /root/.m2 && printf '%s\n' \
+'<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">' \
+'  <mirrors>' \
+'    <mirror>' \
+'      <id>google-maven-central</id>' \
+'      <name>Google Maven Central Mirror</name>' \
+'      <url>https://maven-central-eu.storage-download.googleapis.com/maven2/</url>' \
+'      <mirrorOf>central</mirrorOf>' \
+'    </mirror>' \
+'  </mirrors>' \
+'</settings>' > /root/.m2/settings.xml
+
+RUN mvn -B clean package -DskipTests
 
 FROM eclipse-temurin:17-jre
 
