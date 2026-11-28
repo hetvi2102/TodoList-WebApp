@@ -5,7 +5,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn clean package -DskipTests
+RUN for i in 1 2 3 4 5; do mvn -B clean package -DskipTests && exit 0; echo "Retrying Maven download in 30 seconds..."; sleep 30; done; exit 1
 
 FROM eclipse-temurin:17-jre
 
