@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My To-Do List</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: white;
+            width: 450px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        h1 { text-align: center; color: #2563eb; }
+
+        form { display: flex; gap: 8px; }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .add { background: #2563eb; color: white; }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        a { text-decoration: none; margin-left: 8px; }
+        .complete { color: green; }
+        .delete { color: red; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h1>MY TO-DO LIST</h1>
+
+    <form action="/add" method="post">
+        <input type="text" name="task"
+               placeholder="Enter your task..." required>
+        <button class="add" type="submit">Add</button>
+    </form>
+
+    <ul>
+        <li th:each="task, stat : ${tasks}">
+            <span th:text="${task}"></span>
+            <span>
+                <a class="complete"
+                   th:href="@{/complete/{id}(id=${stat.index})}">✓</a>
+                <a class="delete"
+                   th:href="@{/delete/{id}(id=${stat.index})}">✕</a>
+            </span>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
